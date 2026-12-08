@@ -1,0 +1,15 @@
+  $('exp-desc').value='';$('exp-amt').value='';save();renderBalances();renderExpenses();renderMembers();
+});
+$('mem-form').addEventListener('submit',function(ev){
+  ev.preventDefault();var n=$('mem-name').value.trim();if(!n)return;
+  S.members.push({id:uid(),name:n});$('mem-name').value='';save();renderFormOptions();renderBalances();renderMembers();
+});
+$('hh-name').value=S.name||'';
+$('hh-name').addEventListener('input',function(){S.name=this.value.trim();save();$('hh-show').textContent=S.name||t('defaultHh')});
+$('cur').addEventListener('change',function(){S.currency=this.value;save();renderBalances();renderExpenses()});
+$('lang-btn').addEventListener('click',function(){S.lang=S.lang==='fr'?'en':'fr';save();renderAll()});
+
+renderAll();showTab();
+})();
+</script>
+</html>
